@@ -7,6 +7,7 @@ import { COPY, Lang } from './i18n';
 import tennisImg from './assets/images/tennis_court_hero.jpg';
 import kairosImg from './assets/images/bloomberg_lead_macro_1790446169392.jpg';
 import webdevImg from '../public/images/IMG_1388.jpeg';
+import expenseAtlasImg from './assets/images/expense_atlas_cover.jpg';
 
 const PROJECTS = [
   {
@@ -41,6 +42,17 @@ const PROJECTS = [
     titleHover: 'group-hover:text-cyan-300',
     url: 'https://github.com/matterr99',
     image: webdevImg,
+  },
+  {
+    id: 'expenseAtlas',
+    index: '04',
+    dotColor: 'bg-rose-400',
+    topBar: 'group-hover:bg-rose-400',
+    statusText: 'text-rose-300 border-rose-400/25 bg-rose-950/75',
+    accentGlow: 'hover:border-rose-400/35 hover:shadow-rose-500/10',
+    titleHover: 'group-hover:text-rose-300',
+    url: 'https://matterr99.github.io/expense-atlas/',
+    image: expenseAtlasImg,
   },
 ] as const;
 
@@ -268,7 +280,7 @@ export default function App() {
 
         {/* Project Grid — Step 8: cascades after Hero on initial view, instant on later scroll */}
         <section aria-label={t.projectsSectionAria}>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7">
             {PROJECTS.map((project, idx) => {
               const cardDelay = introFinished ? 0 : 0.62 + (isDesktop ? idx * 0.12 : 0);
               const copy = t.projects[project.id];

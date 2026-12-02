@@ -26,7 +26,7 @@ export interface SiteCopy {
     edition: string;
   };
   projectsSectionAria: string;
-  projects: Record<'tennis' | 'kairos' | 'webdev', ProjectTranslation>;
+  projects: Record<'tennis' | 'kairos' | 'webdev' | 'expenseAtlas', ProjectTranslation>;
   connect: {
     eyebrow: string;
     description: string;
@@ -83,7 +83,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       title: 'Projects & Repositories',
       description:
         'Specialized projects across macro intelligence environments, athletic training methodologies, and modern web engineering.',
-      disciplines: '03 Core Disciplines',
+      disciplines: '04 Featured Projects',
       edition: '2026 Edition',
     },
     projectsSectionAria: 'Featured Projects',
@@ -120,6 +120,17 @@ export const COPY: Record<Lang, SiteCopy> = {
         highlights: ['React & TypeScript', 'Design Systems', 'Performance'],
         actionText: 'Explore Repositories',
         openAria: 'Open Web Development Repositories',
+      },
+      expenseAtlas: {
+        tag: 'FinTech & Telemetry',
+        status: 'Live App',
+        title: 'Expense Atlas',
+        subtitle: 'Multi-Currency, Crypto & Travel',
+        description:
+          'Client-side personal finance telemetry tracking multi-currency expenses, BCV vs. parallel FX rates, bank & crypto wallets, travel budgets, and receipt OCR.',
+        highlights: ['Multi-Currency FX', 'Crypto Wallets', '100% Client-Side'],
+        actionText: 'Open Expense Atlas',
+        openAria: 'Open Expense Atlas',
       },
     },
     connect: {
@@ -181,7 +192,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       title: 'Proyectos y Repositorios',
       description:
         'Proyectos especializados en inteligencia macroeconómica, metodologías de entrenamiento deportivo e ingeniería web moderna.',
-      disciplines: '03 Disciplinas Clave',
+      disciplines: '04 Proyectos Destacados',
       edition: 'Edición 2026',
     },
     projectsSectionAria: 'Proyectos Destacados',
@@ -218,6 +229,17 @@ export const COPY: Record<Lang, SiteCopy> = {
         highlights: ['React y TypeScript', 'Sistemas de Diseño', 'Rendimiento'],
         actionText: 'Explorar Repositorios',
         openAria: 'Abrir Repositorios de Desarrollo Web',
+      },
+      expenseAtlas: {
+        tag: 'FinTech y Telemetría',
+        status: 'App Activa',
+        title: 'Expense Atlas',
+        subtitle: 'Multi-Moneda, Cripto y Viajes',
+        description:
+          'Telemetría financiera 100% en el navegador para gastos multi-moneda, tasas BCV vs. paralelo, billeteras bancarias y cripto, presupuestos de viaje y escáner OCR.',
+        highlights: ['FX Multi-Moneda', 'Billeteras Cripto', '100% Privado'],
+        actionText: 'Abrir Expense Atlas',
+        openAria: 'Abrir Expense Atlas',
       },
     },
     connect: {

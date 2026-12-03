@@ -29,7 +29,7 @@ export interface SiteCopy {
     edition: string;
   };
   projectsSectionAria: string;
-  projects: Record<'tennis' | 'kairos' | 'webdev' | 'expenseAtlas', ProjectTranslation>;
+  projects: Record<'nexus' | 'disyuroca' | 'tennis' | 'kairos' | 'expenseAtlas' | 'webdev', ProjectTranslation>;
   connect: {
     eyebrow: string;
     description: string;
@@ -83,54 +83,76 @@ export const COPY: Record<Lang, SiteCopy> = {
       title: 'Projects & Repositories',
       description:
         'Specialized projects across macro intelligence environments, athletic training methodologies, and modern web engineering.',
-      disciplines: '04 Featured Projects',
+      disciplines: '06 Featured Projects',
       edition: '2026 Edition',
     },
     projectsSectionAria: 'Featured Projects',
     projects: {
+      nexus: {
+        tag: 'B2B Sourcing · US',
+        status: 'Live Site',
+        title: 'Nexus Strategic Group LLC',
+        subtitle: 'Commercial Product Sourcing & B2B Supply',
+        description:
+          'US-registered commercial sourcing and B2B supply platform helping businesses, contractors, and retailers source industrial, technical, and workplace products nationwide.',
+        highlights: ['Utah LLC', 'Quote-Based B2B', 'Multi-Category Supply'],
+        actionText: 'Visit Nexus Strategic',
+        openAria: 'Open Nexus Strategic Group LLC website',
+      },
+      disyuroca: {
+        tag: 'Industrial Chemistry',
+        status: 'Live Site',
+        title: 'DISYUROCA C.A.',
+        subtitle: 'Industrial Chemical Solutions Since 2010',
+        description:
+          'Corporate web platform and product catalog for a Venezuelan industrial chemical manufacturer offering 45+ specialized maintenance formulas across 8 industrial lines.',
+        highlights: ['45+ Formulas', '8 Product Lines', '20L · 60L · 208L'],
+        actionText: 'Visit DISYUROCA C.A.',
+        openAria: 'Open DISYUROCA C.A. website',
+      },
       tennis: {
         tag: 'Athletic Science',
         status: 'Live Module',
-        title: 'Tennis Portfolio',
+        title: 'Tennis Performance & Coaching Suite',
         subtitle: 'Player Development & Biomechanics',
         description:
           'Player development methodologies, kinetic chain efficiency diagnostics, and modern tennis training insights.',
         highlights: ['Biomechanics', 'Kinetic Chain', 'Match Analytics'],
-        actionText: 'Open Tennis Portfolio',
-        openAria: 'Open Tennis Portfolio',
+        actionText: 'Open Tennis Suite',
+        openAria: 'Open Tennis Performance & Coaching Suite',
       },
       kairos: {
         tag: 'Macro Intelligence',
         status: 'In Progress',
-        title: 'Kairos Global Research',
+        title: 'Kairos Macro Trading Hub',
         subtitle: 'Cross-Asset Macro Terminal',
         description:
           'Cross-asset macro research terminal tracking global liquidity conditions, sovereign yield curves, and central bank balance sheets.',
         highlights: ['Global Liquidity', 'Yield Curves', 'FX Regimes'],
-        actionText: 'Access Kairos Terminal',
-        openAria: 'Open Kairos Global Research',
-      },
-      webdev: {
-        tag: 'Web Engineering',
-        status: 'Active Repos',
-        title: 'Web Development',
-        subtitle: 'UI/UX & Systems Architecture',
-        description:
-          'Showcase of clean UI/UX architectures, performant reactive state paradigms, custom scripts, and modern web applications.',
-        highlights: ['React & TypeScript', 'Design Systems', 'Performance'],
-        actionText: 'Explore Repositories',
-        openAria: 'Open Web Development Repositories',
+        actionText: 'Access Kairos Hub',
+        openAria: 'Open Kairos Macro Trading Hub',
       },
       expenseAtlas: {
         tag: 'FinTech & Telemetry',
         status: 'Live App',
         title: 'Expense Atlas',
-        subtitle: 'Multi-Currency, Crypto & Travel',
+        subtitle: 'Multi-Currency FinTech & OCR',
         description:
           'Client-side personal finance telemetry tracking multi-currency expenses, BCV vs. parallel FX rates, bank & crypto wallets, travel budgets, and receipt OCR.',
-        highlights: ['Multi-Currency FX', 'Crypto Wallets', '100% Client-Side'],
+        highlights: ['Multi-Currency FX', 'Crypto Wallets', 'Receipt OCR'],
         actionText: 'Open Expense Atlas',
         openAria: 'Open Expense Atlas',
+      },
+      webdev: {
+        tag: 'Open Source & Repos',
+        status: 'Active Profile',
+        title: 'GitHub Profile & Pages',
+        subtitle: 'UI/UX & Systems Architecture',
+        description:
+          'Public repositories, live GitHub Pages deployments, clean UI/UX architectures, reactive state systems, and custom engineering tools.',
+        highlights: ['React & TypeScript', 'GitHub Pages', 'Design Systems'],
+        actionText: 'Explore GitHub',
+        openAria: 'Open GitHub Profile and Repositories',
       },
     },
     connect: {
@@ -187,54 +209,76 @@ export const COPY: Record<Lang, SiteCopy> = {
       title: 'Proyectos y Repositorios',
       description:
         'Proyectos especializados en inteligencia macroeconómica, metodologías de entrenamiento deportivo e ingeniería web moderna.',
-      disciplines: '04 Proyectos Destacados',
+      disciplines: '06 Proyectos Destacados',
       edition: 'Edición 2026',
     },
     projectsSectionAria: 'Proyectos Destacados',
     projects: {
+      nexus: {
+        tag: 'Suministro B2B · EE.UU.',
+        status: 'Sitio Activo',
+        title: 'Nexus Strategic Group LLC',
+        subtitle: 'Abastecimiento Comercial y Suministro B2B',
+        description:
+          'Plataforma comercial registrada en EE.UU. que ayuda a empresas, contratistas y comercios a abastecerse de productos industriales, técnicos y corporativos.',
+        highlights: ['Utah LLC', 'Cotización B2B', 'Multi-Categoría'],
+        actionText: 'Visitar Nexus Strategic',
+        openAria: 'Abrir sitio de Nexus Strategic Group LLC',
+      },
+      disyuroca: {
+        tag: 'Química Industrial',
+        status: 'Sitio Activo',
+        title: 'DISYUROCA C.A.',
+        subtitle: 'Soluciones Químicas Industriales desde 2010',
+        description:
+          'Sitio corporativo y catálogo de productos para fabricante venezolano de químicos industriales con más de 45 fórmulas especializadas en 8 líneas de mantenimiento.',
+        highlights: ['45+ Fórmulas', '8 Líneas', '20L · 60L · 208L'],
+        actionText: 'Visitar DISYUROCA C.A.',
+        openAria: 'Abrir sitio de DISYUROCA C.A.',
+      },
       tennis: {
         tag: 'Ciencia Deportiva',
         status: 'Módulo Activo',
-        title: 'Portafolio de Tenis',
+        title: 'Tennis Performance & Coaching Suite',
         subtitle: 'Desarrollo del Jugador y Biomecánica',
         description:
           'Metodologías de desarrollo del jugador, diagnósticos de eficiencia de la cadena cinética y análisis moderno de entrenamiento de tenis.',
         highlights: ['Biomecánica', 'Cadena Cinética', 'Análisis de Partidos'],
-        actionText: 'Abrir Portafolio de Tenis',
-        openAria: 'Abrir Portafolio de Tenis',
+        actionText: 'Abrir Suite de Tenis',
+        openAria: 'Abrir Tennis Performance & Coaching Suite',
       },
       kairos: {
         tag: 'Inteligencia Macro',
         status: 'En Desarrollo',
-        title: 'Kairos Global Research',
+        title: 'Kairos Macro Trading Hub',
         subtitle: 'Terminal Macro Multi-Activo',
         description:
           'Terminal de investigación macro multi-activo que monitorea liquidez global, curvas de rendimiento soberano y balances de bancos centrales.',
         highlights: ['Liquidez Global', 'Curvas de Rendimiento', 'Regímenes FX'],
-        actionText: 'Acceder a Kairos Terminal',
-        openAria: 'Abrir Kairos Global Research',
-      },
-      webdev: {
-        tag: 'Ingeniería Web',
-        status: 'Repos Activos',
-        title: 'Desarrollo Web',
-        subtitle: 'UI/UX y Arquitectura de Sistemas',
-        description:
-          'Muestra de arquitecturas UI/UX limpias, paradigmas de estado reactivo de alto rendimiento, scripts personalizados y aplicaciones web modernas.',
-        highlights: ['React y TypeScript', 'Sistemas de Diseño', 'Rendimiento'],
-        actionText: 'Explorar Repositorios',
-        openAria: 'Abrir Repositorios de Desarrollo Web',
+        actionText: 'Acceder a Kairos Hub',
+        openAria: 'Abrir Kairos Macro Trading Hub',
       },
       expenseAtlas: {
         tag: 'FinTech y Telemetría',
         status: 'App Activa',
         title: 'Expense Atlas',
-        subtitle: 'Multi-Moneda, Cripto y Viajes',
+        subtitle: 'FinTech Multi-Moneda y OCR',
         description:
           'Telemetría financiera 100% en el navegador para gastos multi-moneda, tasas BCV vs. paralelo, billeteras bancarias y cripto, presupuestos de viaje y escáner OCR.',
-        highlights: ['FX Multi-Moneda', 'Billeteras Cripto', '100% Privado'],
+        highlights: ['FX Multi-Moneda', 'Billeteras Cripto', 'Escáner OCR'],
         actionText: 'Abrir Expense Atlas',
         openAria: 'Abrir Expense Atlas',
+      },
+      webdev: {
+        tag: 'Open Source y Repos',
+        status: 'Perfil Activo',
+        title: 'Perfil y Páginas de GitHub',
+        subtitle: 'UI/UX y Arquitectura de Sistemas',
+        description:
+          'Repositorios públicos, despliegues en GitHub Pages, arquitecturas UI/UX limpias, sistemas de estado reactivo y herramientas web a medida.',
+        highlights: ['React y TypeScript', 'GitHub Pages', 'Sistemas de Diseño'],
+        actionText: 'Explorar GitHub',
+        openAria: 'Abrir Perfil y Repositorios de GitHub',
       },
     },
     connect: {

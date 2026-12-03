@@ -4,15 +4,39 @@ import { ArrowUpRight, Linkedin, Github, Globe, X } from 'lucide-react';
 import { MusicPlayer } from './components/MusicPlayer';
 import { COPY, Lang } from './i18n';
 
+import nexusImg from './assets/images/nexus_strategic_cover.jpg';
+import disyurocaImg from './assets/images/disyuroca_cover.jpg';
 import tennisImg from './assets/images/tennis_court_hero.jpg';
 import kairosImg from './assets/images/bloomberg_lead_macro_1790446169392.jpg';
-import webdevImg from '../public/images/IMG_1388.jpeg';
 import expenseAtlasImg from './assets/images/expense_atlas_cover.jpg';
+import webdevImg from '../public/images/IMG_1388.jpeg';
 
 const PROJECTS = [
   {
-    id: 'tennis',
+    id: 'nexus',
     index: '01',
+    dotColor: 'bg-sky-400',
+    topBar: 'group-hover:bg-sky-400',
+    statusText: 'text-sky-300 border-sky-400/25 bg-sky-950/75',
+    accentGlow: 'hover:border-sky-400/35 hover:shadow-sky-500/10',
+    titleHover: 'group-hover:text-sky-300',
+    url: 'https://nexusstrategicgroupllc.com',
+    image: nexusImg,
+  },
+  {
+    id: 'disyuroca',
+    index: '02',
+    dotColor: 'bg-orange-400',
+    topBar: 'group-hover:bg-orange-400',
+    statusText: 'text-orange-300 border-orange-400/25 bg-orange-950/75',
+    accentGlow: 'hover:border-orange-400/35 hover:shadow-orange-500/10',
+    titleHover: 'group-hover:text-orange-300',
+    url: 'https://disyuroca.com',
+    image: disyurocaImg,
+  },
+  {
+    id: 'tennis',
+    index: '03',
     dotColor: 'bg-emerald-400',
     topBar: 'group-hover:bg-emerald-400',
     statusText: 'text-emerald-300 border-emerald-400/25 bg-emerald-950/75',
@@ -23,7 +47,7 @@ const PROJECTS = [
   },
   {
     id: 'kairos',
-    index: '02',
+    index: '04',
     dotColor: 'bg-amber-400',
     topBar: 'group-hover:bg-amber-400',
     statusText: 'text-amber-300 border-amber-400/25 bg-amber-950/75',
@@ -33,19 +57,8 @@ const PROJECTS = [
     image: kairosImg,
   },
   {
-    id: 'webdev',
-    index: '03',
-    dotColor: 'bg-cyan-400',
-    topBar: 'group-hover:bg-cyan-400',
-    statusText: 'text-cyan-300 border-cyan-400/25 bg-cyan-950/75',
-    accentGlow: 'hover:border-cyan-400/35 hover:shadow-cyan-500/10',
-    titleHover: 'group-hover:text-cyan-300',
-    url: 'https://github.com/matterr99',
-    image: webdevImg,
-  },
-  {
     id: 'expenseAtlas',
-    index: '04',
+    index: '05',
     dotColor: 'bg-orange-400',
     topBar: 'group-hover:bg-orange-400',
     statusText: 'text-orange-300 border-orange-400/25 bg-orange-950/75',
@@ -53,6 +66,17 @@ const PROJECTS = [
     titleHover: 'group-hover:text-orange-300',
     url: 'https://matterr99.github.io/expense-atlas/',
     image: expenseAtlasImg,
+  },
+  {
+    id: 'webdev',
+    index: '06',
+    dotColor: 'bg-cyan-400',
+    topBar: 'group-hover:bg-cyan-400',
+    statusText: 'text-cyan-300 border-cyan-400/25 bg-cyan-950/75',
+    accentGlow: 'hover:border-cyan-400/35 hover:shadow-cyan-500/10',
+    titleHover: 'group-hover:text-cyan-300',
+    url: 'https://github.com/matterr99',
+    image: webdevImg,
   },
 ] as const;
 
@@ -303,9 +327,9 @@ export default function App() {
 
         {/* Project Grid — Step 8: cascades after Hero on initial view, instant on later scroll */}
         <section aria-label={t.projectsSectionAria}>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
             {PROJECTS.map((project, idx) => {
-              const cardDelay = introFinished ? 0 : 0.62 + (isDesktop ? idx * 0.12 : 0);
+              const cardDelay = introFinished ? 0 : 0.62 + (isDesktop ? (idx % 3) * 0.1 : 0);
               const copy = t.projects[project.id];
               return (
                 <motion.article

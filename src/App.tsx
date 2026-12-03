@@ -4,10 +4,8 @@ import { ArrowUpRight, Linkedin, Github, Globe, X } from 'lucide-react';
 import { MusicPlayer } from './components/MusicPlayer';
 import { COPY, Lang } from './i18n';
 
-import nexusImg from './assets/images/nexus_strategic_cover.jpg';
 import nexusLogo from './assets/images/nexus_logo.png';
-import disyurocaImg from './assets/images/disyuroca_cover.jpg';
-import disyurocaLogo from './assets/images/disyuroca_logo.jpg';
+import disyurocaLogo from './assets/images/disyuroca_logo.png';
 import tennisImg from './assets/images/tennis_court_hero.jpg';
 import kairosImg from './assets/images/bloomberg_lead_macro_1790446169392.jpg';
 import expenseAtlasImg from './assets/images/expense_atlas_cover.jpg';
@@ -19,24 +17,24 @@ const PROJECTS = [
     index: '01',
     dotColor: 'bg-sky-400',
     topBar: 'group-hover:bg-sky-400',
-    statusText: 'text-sky-300 border-sky-400/25 bg-sky-950/75',
+    statusText: 'text-sky-300 border-sky-400/35 bg-[#070a12]/90',
     accentGlow: 'hover:border-sky-400/35 hover:shadow-sky-500/10',
     titleHover: 'group-hover:text-sky-300',
     url: 'https://nexusstrategicgroupllc.com',
-    image: nexusImg,
-    logo: nexusLogo,
+    image: nexusLogo,
+    isLogoCard: true,
   },
   {
     id: 'disyuroca',
     index: '02',
     dotColor: 'bg-orange-400',
     topBar: 'group-hover:bg-orange-400',
-    statusText: 'text-orange-300 border-orange-400/25 bg-orange-950/75',
+    statusText: 'text-orange-300 border-orange-400/35 bg-[#070a12]/90',
     accentGlow: 'hover:border-orange-400/35 hover:shadow-orange-500/10',
     titleHover: 'group-hover:text-orange-300',
     url: 'https://disyuroca.com',
-    image: disyurocaImg,
-    logo: disyurocaLogo,
+    image: disyurocaLogo,
+    isLogoCard: true,
   },
   {
     id: 'tennis',
@@ -371,12 +369,14 @@ export default function App() {
                       href={project.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="block aspect-16/10 overflow-hidden bg-slate-950 relative cursor-pointer touch-manipulation"
+                      className={`block aspect-16/10 overflow-hidden relative cursor-pointer touch-manipulation ${
+                        'isLogoCard' in project && project.isLogoCard ? 'bg-white' : 'bg-slate-950'
+                      }`}
                       aria-label={copy.openAria}
                     >
                       <motion.div
                         variants={{
-                          hidden: { scale: 1.06, opacity: 0.4 },
+                          hidden: { scale: 1.04, opacity: 0.4 },
                           visible: {
                             scale: 1,
                             opacity: 1,
@@ -389,30 +389,23 @@ export default function App() {
                           src={project.image}
                           alt={copy.title}
                           loading={idx === 0 ? 'eager' : 'lazy'}
-                          className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-[scale,opacity] duration-700 ease-out"
+                          className={`w-full h-full object-cover transition-[scale,opacity] duration-700 ease-out ${
+                            'isLogoCard' in project && project.isLogoCard
+                              ? 'opacity-95 group-hover:opacity-100 group-hover:scale-[1.03]'
+                              : 'opacity-90 group-hover:opacity-100 group-hover:scale-105'
+                          }`}
                         />
                       </motion.div>
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0f1626] via-[#0f1626]/20 to-transparent pointer-events-none" />
+                      {!('isLogoCard' in project && project.isLogoCard) && (
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0f1626] via-[#0f1626]/20 to-transparent pointer-events-none" />
+                      )}
 
                       {/* Top Floating Tag */}
                       <div className="absolute top-3.5 left-3.5 flex items-center gap-2">
-                        <span className="text-[10px] font-editorial-mono font-semibold uppercase tracking-wider px-2.5 py-1 rounded-none bg-[#070a12]/85 text-slate-100 backdrop-blur-md border border-white/15">
+                        <span className="text-[10px] font-editorial-mono font-semibold uppercase tracking-wider px-2.5 py-1 rounded-none bg-[#070a12]/90 text-slate-100 backdrop-blur-md border border-white/15">
                           {copy.tag}
                         </span>
                       </div>
-
-                      {/* Bottom Floating Official Brand Logo (when provided) */}
-                      {'logo' in project && project.logo && (
-                        <div className="absolute bottom-3 left-3.5 max-w-[56%]">
-                          <div className="bg-white/95 px-2.5 py-1.5 rounded-none border border-white/25 shadow-lg flex items-center">
-                            <img
-                              src={project.logo}
-                              alt={`${copy.title} logo`}
-                              className="h-5 sm:h-6 w-auto max-w-[150px] object-contain"
-                            />
-                          </div>
-                        </div>
-                      )}
 
                       {/* Bottom Floating Status */}
                       <div className="absolute bottom-3 right-3.5">

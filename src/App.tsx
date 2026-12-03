@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowUpRight, Linkedin, Github, Globe } from 'lucide-react';
+import { ArrowUpRight, Linkedin, Github, Globe, X } from 'lucide-react';
 import { MusicPlayer } from './components/MusicPlayer';
 import { COPY, Lang } from './i18n';
 
@@ -69,24 +69,23 @@ export default function App() {
       return 'en';
     }
   });
-  const [pageReady, setPageReady] = useState(false);
+  const [showLangBanner, setShowLangBanner] = useState(true);
   const [introFinished, setIntroFinished] = useState(false);
   const [isDesktop, setIsDesktop] = useState(() =>
     typeof window !== 'undefined' ? window.matchMedia('(min-width: 768px)').matches : true
   );
   const prefersReducedMotion = useReducedMotion();
-  const ready = pageReady || Boolean(prefersReducedMotion);
+  const ready = true;
   const t = COPY[lang];
 
   useEffect(() => {
-    if (!ready) return;
     if (prefersReducedMotion) {
       setIntroFinished(true);
       return;
     }
     const timer = window.setTimeout(() => setIntroFinished(true), 950);
     return () => window.clearTimeout(timer);
-  }, [ready, prefersReducedMotion]);
+  }, [prefersReducedMotion]);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -152,8 +151,38 @@ export default function App() {
         initial={prefersReducedMotion ? false : { opacity: 0, y: -14 }}
         animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: -14 }}
         transition={{ duration: 0.55, delay: 0.05, ease: BUILD_EASE }}
-        className="sticky top-0 z-30 bg-[#070a12]/80 backdrop-blur-xl pt-[env(safe-area-inset-top)]"
+        className="sticky top-0 z-30 bg-[#070a12]/85 backdrop-blur-xl pt-[env(safe-area-inset-top)]"
       >
+        {/* Top Language Switcher Notice for Non-English / Bilingual Visitors */}
+        {showLangBanner && (
+          <div className="bg-amber-400/[0.08] border-b border-amber-400/20">
+            <div className="max-w-6xl mx-auto px-4 sm:px-8 py-1.5 flex items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-editorial-mono text-slate-300 min-w-0">
+                <span className="inline-flex items-center gap-1.5">
+                  <Globe className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                  <span>{t.header.langBannerText}</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={toggleLang}
+                  className="px-2 py-0.5 rounded-none bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-[10px] uppercase tracking-wider transition-colors cursor-pointer shrink-0 touch-manipulation"
+                >
+                  {t.header.langBannerCta}
+                </button>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowLangBanner(false)}
+                aria-label={t.header.langBannerDismissAria}
+                title={t.header.langBannerDismissAria}
+                className="p-1 text-slate-400 hover:text-white transition-colors cursor-pointer shrink-0 touch-manipulation"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+        )}
+
         <div className="max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
           <a
             href="#"
@@ -519,13 +548,8 @@ export default function App() {
         </div>
       </motion.footer>
 
-      {/* Floating 8-Track Ambient Music Player */}
-      <MusicPlayer
-        lang={lang}
-        onToggleLang={toggleLang}
-        pageReady={ready}
-        onPromptDismiss={() => setPageReady(true)}
-      />
+      {/* Subtle Corner Soundtrack Launcher & Optional 8-Track Player */}
+      <MusicPlayer lang={lang} />
     </div>
   );
 }

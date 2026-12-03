@@ -13,6 +13,9 @@ export interface ProjectTranslation {
 
 export interface SiteCopy {
   header: {
+    langBannerText: string;
+    langBannerCta: string;
+    langBannerDismissAria: string;
     linkedinLabel: string;
     linkedinAria: string;
     githubTitle: string;
@@ -41,14 +44,9 @@ export interface SiteCopy {
     audioNoticeSuffix: string;
   };
   music: {
-    dialogAria: string;
-    badge: string;
-    heading: string;
-    description: string;
-    closeAria: string;
-    playMusic: string;
-    noThanks: string;
-    modalNoticePrefix: string;
+    launcherLabel: string;
+    launcherAria: string;
+    minimizeAria: string;
     playerAria: string;
     soundtrack: string;
     trackCount: string;
@@ -72,6 +70,9 @@ export interface SiteCopy {
 export const COPY: Record<Lang, SiteCopy> = {
   en: {
     header: {
+      langBannerText: '¿Hablas español?',
+      langBannerCta: 'Cambiar a Español',
+      langBannerDismissAria: 'Dismiss language notice',
       linkedinLabel: 'LinkedIn',
       linkedinAria: 'Connect with Gabriel Vasquez on LinkedIn',
       githubTitle: 'GitHub Profile',
@@ -148,16 +149,9 @@ export const COPY: Record<Lang, SiteCopy> = {
       audioNoticeSuffix: 'for immediate removal.',
     },
     music: {
-      dialogAria: 'Audio experience prompt',
-      badge: 'Audio Experience · 08 Tracks',
-      heading: 'I love music — want to listen while you check out my page?',
-      description:
-        "I put together a few of my favorite tracks, so I was wondering if you'd like to listen to some while exploring. Pick a song below or hit play — you can control or mute it anytime.",
-      closeAria: 'Close prompt',
-      playMusic: 'Play Music',
-      noThanks: 'No Thanks',
-      modalNoticePrefix:
-        'All music rights belong to their respective artists & labels. Played strictly for personal, non-commercial enjoyment—no distribution intended. Removal requests:',
+      launcherLabel: 'Soundtrack',
+      launcherAria: 'Open portfolio soundtrack player',
+      minimizeAria: 'Minimize music player',
       playerAria: 'Music Player',
       soundtrack: 'Portfolio Soundtrack',
       trackCount: '08 Tracks',
@@ -180,6 +174,9 @@ export const COPY: Record<Lang, SiteCopy> = {
   },
   es: {
     header: {
+      langBannerText: 'Prefer English?',
+      langBannerCta: 'Switch to English',
+      langBannerDismissAria: 'Cerrar aviso de idioma',
       linkedinLabel: 'LinkedIn',
       linkedinAria: 'Conectar con Gabriel Vasquez en LinkedIn',
       githubTitle: 'Perfil de GitHub',
@@ -256,16 +253,9 @@ export const COPY: Record<Lang, SiteCopy> = {
       audioNoticeSuffix: 'para su retiro inmediato.',
     },
     music: {
-      dialogAria: 'Aviso de experiencia de audio',
-      badge: 'Experiencia de Audio · 08 Pistas',
-      heading: 'Me encanta la música — ¿quieres escuchar algo mientras exploras mi página?',
-      description:
-        'Reuní algunas de mis canciones favoritas por si te gustaría escucharlas mientras recorres el sitio. Elige una canción abajo o dale a reproducir — puedes controlarla o silenciarla en cualquier momento.',
-      closeAria: 'Cerrar aviso',
-      playMusic: 'Reproducir',
-      noThanks: 'No, Gracias',
-      modalNoticePrefix:
-        'Todos los derechos de la música pertenecen a sus respectivos artistas y sellos. Reproducción estrictamente personal y no comercial—sin fines de distribución. Solicitudes de retiro:',
+      launcherLabel: 'Música',
+      launcherAria: 'Abrir reproductor de música del portafolio',
+      minimizeAria: 'Minimizar reproductor de música',
       playerAria: 'Reproductor de Música',
       soundtrack: 'Banda Sonora',
       trackCount: '08 Pistas',

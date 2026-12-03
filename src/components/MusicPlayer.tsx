@@ -375,10 +375,12 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({
               >
                 {m.modalNoticePrefix}{' '}
                 <a
-                  href="mailto:matterr99@outlook.com?subject=Audio%20Removal%20Request"
+                  href="https://www.linkedin.com/in/gabriel-vasquez-herrera/"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-slate-400 hover:text-amber-400 underline underline-offset-2 transition-colors"
                 >
-                  matterr99@outlook.com
+                  LinkedIn
                 </a>
                 .
               </motion.div>
@@ -498,7 +500,9 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({
                 <div className="px-4 py-2 bg-[#060911] border-t border-white/[0.05] text-[9.5px] leading-relaxed font-editorial-mono text-slate-500">
                   {m.drawerNoticePrefix}{' '}
                   <a
-                    href="mailto:matterr99@outlook.com?subject=Audio%20Removal%20Request"
+                    href="https://www.linkedin.com/in/gabriel-vasquez-herrera/"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="text-slate-400 hover:text-amber-400 underline underline-offset-2 transition-colors"
                   >
                     {m.removalRequest}

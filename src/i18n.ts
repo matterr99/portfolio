@@ -13,8 +13,8 @@ export interface ProjectTranslation {
 
 export interface SiteCopy {
   header: {
-    emailMobile: string;
-    emailAria: string;
+    linkedinLabel: string;
+    linkedinAria: string;
     githubTitle: string;
     langToggleAria: string;
   };
@@ -30,9 +30,8 @@ export interface SiteCopy {
   connect: {
     eyebrow: string;
     description: string;
-    sendEmail: string;
-    copyAddress: string;
-    copied: string;
+    connectLinkedIn: string;
+    viewGitHub: string;
   };
   footer: {
     brand: string;
@@ -73,8 +72,8 @@ export interface SiteCopy {
 export const COPY: Record<Lang, SiteCopy> = {
   en: {
     header: {
-      emailMobile: 'Email',
-      emailAria: 'Send Email to Gabriel Vasquez',
+      linkedinLabel: 'LinkedIn',
+      linkedinAria: 'Connect with Gabriel Vasquez on LinkedIn',
       githubTitle: 'GitHub Profile',
       langToggleAria: 'Switch language to Spanish',
     },
@@ -137,16 +136,15 @@ export const COPY: Record<Lang, SiteCopy> = {
       eyebrow: 'Connect & Inquire',
       description:
         'Available for quantitative macro research, athletic coaching, and web development consultations.',
-      sendEmail: 'Send Direct Email',
-      copyAddress: 'Copy Address',
-      copied: 'Copied to Clipboard',
+      connectLinkedIn: 'Connect on LinkedIn',
+      viewGitHub: 'View GitHub',
     },
     footer: {
       brand: 'Gabriel Vasquez · Selected Works',
       copyright: '© 2026 Gabriel Vasquez. All Rights Reserved.',
       audioNoticeLabel: 'Audio Notice:',
       audioNoticePrefix:
-        'All music featured in the optional site player belongs exclusively to its respective artists, songwriters, and record labels. Tracks are included strictly for personal, non-commercial listening while browsing—no ownership, monetization, or distribution is claimed or intended. Rights holders may contact',
+        'All music featured in the optional site player belongs exclusively to its respective artists, songwriters, and record labels. Tracks are included strictly for personal, non-commercial listening while browsing—no ownership, monetization, or distribution is claimed or intended. Rights holders may reach out via',
       audioNoticeSuffix: 'for immediate removal.',
     },
     music: {
@@ -182,8 +180,8 @@ export const COPY: Record<Lang, SiteCopy> = {
   },
   es: {
     header: {
-      emailMobile: 'Correo',
-      emailAria: 'Enviar correo a Gabriel Vasquez',
+      linkedinLabel: 'LinkedIn',
+      linkedinAria: 'Conectar con Gabriel Vasquez en LinkedIn',
       githubTitle: 'Perfil de GitHub',
       langToggleAria: 'Cambiar idioma a inglés',
     },
@@ -246,16 +244,15 @@ export const COPY: Record<Lang, SiteCopy> = {
       eyebrow: 'Contacto y Consultas',
       description:
         'Disponible para investigación macro cuantitativa, entrenamiento deportivo y consultorías de desarrollo web.',
-      sendEmail: 'Enviar Correo Directo',
-      copyAddress: 'Copiar Correo',
-      copied: 'Copiado al Portapapeles',
+      connectLinkedIn: 'Conectar en LinkedIn',
+      viewGitHub: 'Ver GitHub',
     },
     footer: {
       brand: 'Gabriel Vasquez · Obras Seleccionadas',
       copyright: '© 2026 Gabriel Vasquez. Todos los derechos reservados.',
       audioNoticeLabel: 'Aviso de Audio:',
       audioNoticePrefix:
-        'Toda la música incluida en el reproductor opcional pertenece exclusivamente a sus respectivos artistas, compositores y sellos discográficos. Las pistas se reproducen únicamente para disfrute personal y no comercial mientras navegas—no se reclama propiedad, monetización ni distribución. Los titulares de derechos pueden escribir a',
+        'Toda la música incluida en el reproductor opcional pertenece exclusivamente a sus respectivos artistas, compositores y sellos discográficos. Las pistas se reproducen únicamente para disfrute personal y no comercial mientras navegas—no se reclama propiedad, monetización ni distribución. Los titulares de derechos pueden escribir vía',
       audioNoticeSuffix: 'para su retiro inmediato.',
     },
     music: {

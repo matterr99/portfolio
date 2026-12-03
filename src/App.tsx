@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowUpRight, Mail, Github, Check, Copy, Globe } from 'lucide-react';
+import { ArrowUpRight, Linkedin, Github, Globe } from 'lucide-react';
 import { MusicPlayer } from './components/MusicPlayer';
 import { COPY, Lang } from './i18n';
 
@@ -57,6 +57,7 @@ const PROJECTS = [
 ] as const;
 
 const BUILD_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const LINKEDIN_URL = 'https://www.linkedin.com/in/gabriel-vasquez-herrera/';
 
 export default function App() {
   const [lang, setLang] = useState<Lang>(() => {
@@ -68,7 +69,6 @@ export default function App() {
       return 'en';
     }
   });
-  const [copied, setCopied] = useState(false);
   const [pageReady, setPageReady] = useState(false);
   const [introFinished, setIntroFinished] = useState(false);
   const [isDesktop, setIsDesktop] = useState(() =>
@@ -105,13 +105,6 @@ export default function App() {
   }, []);
 
   const toggleLang = () => setLang((prev) => (prev === 'en' ? 'es' : 'en'));
-
-  const handleCopyEmail = (e: React.MouseEvent) => {
-    e.preventDefault();
-    navigator.clipboard.writeText('matterr99@outlook.com');
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
 
   return (
     <div className="relative min-h-[100dvh] bg-[#070a12] text-slate-100 font-editorial-sans selection:bg-amber-400 selection:text-slate-950 flex flex-col justify-between overflow-x-clip">
@@ -185,14 +178,15 @@ export default function App() {
             </button>
 
             <a
-              href="mailto:matterr99@outlook.com"
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="h-9 w-9 sm:w-auto sm:h-10 sm:px-3.5 text-xs font-medium font-editorial-mono text-slate-300 hover:text-white flex items-center justify-center gap-2 transition-all rounded-none bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.1] hover:border-amber-400/50 touch-manipulation"
-              aria-label={t.header.emailAria}
-              title={t.header.emailAria}
+              aria-label={t.header.linkedinAria}
+              title={t.header.linkedinAria}
             >
-              <Mail className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-              <span className="hidden md:inline">matterr99@outlook.com</span>
-              <span className="hidden sm:inline md:hidden">{t.header.emailMobile}</span>
+              <Linkedin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+              <span className="hidden sm:inline">{t.header.linkedinLabel}</span>
             </a>
 
             <a
@@ -467,30 +461,25 @@ export default function App() {
 
             <div className="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto">
               <a
-                href="mailto:matterr99@outlook.com"
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-full sm:w-auto h-12 inline-flex items-center justify-center gap-2 px-6 rounded-none bg-amber-400 hover:bg-amber-300 active:scale-[0.98] text-slate-950 font-bold text-xs uppercase tracking-wider shadow-lg shadow-amber-500/15 transition-all font-editorial-mono touch-manipulation"
               >
-                <Mail className="w-4 h-4 shrink-0" />
-                <span>{t.connect.sendEmail}</span>
+                <Linkedin className="w-4 h-4 shrink-0" />
+                <span>{t.connect.connectLinkedIn}</span>
+                <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
               </a>
 
-              <button
-                onClick={handleCopyEmail}
-                type="button"
-                className="w-full sm:w-auto h-12 inline-flex items-center justify-center gap-2 px-5 rounded-none bg-white/[0.05] hover:bg-white/[0.09] active:scale-[0.98] text-slate-200 hover:text-white border border-white/[0.12] font-editorial-mono text-xs font-medium transition-all touch-manipulation cursor-pointer"
+              <a
+                href="https://github.com/matterr99"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto h-12 inline-flex items-center justify-center gap-2 px-5 rounded-none bg-white/[0.05] hover:bg-white/[0.09] active:scale-[0.98] text-slate-200 hover:text-white border border-white/[0.12] font-editorial-mono text-xs font-medium transition-all touch-manipulation"
               >
-                {copied ? (
-                  <>
-                    <Check className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span className="text-emerald-400">{t.connect.copied}</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-4 h-4 text-slate-400 shrink-0" />
-                    <span>{t.connect.copyAddress}</span>
-                  </>
-                )}
-              </button>
+                <Github className="w-4 h-4 text-slate-400 shrink-0" />
+                <span>{t.connect.viewGitHub}</span>
+              </a>
             </div>
           </div>
         </motion.section>
@@ -518,10 +507,12 @@ export default function App() {
             </span>{' '}
             {t.footer.audioNoticePrefix}{' '}
             <a
-              href="mailto:matterr99@outlook.com?subject=Audio%20Removal%20Request"
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-slate-400 hover:text-amber-400 underline underline-offset-2 transition-colors"
             >
-              matterr99@outlook.com
+              LinkedIn
             </a>{' '}
             {t.footer.audioNoticeSuffix}
           </div>
